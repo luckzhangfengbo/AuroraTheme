@@ -1,5 +1,7 @@
 # Aurora Theme
 
+![Aurora Theme](images/banner.png)
+
 一套为长时间编码设计的 VS Code 主题集合：**15 款主题（11 深 / 4 浅）**，统一的分层配色、完整的语义高亮、与编辑器配套的终端 16 色，并针对对比度做了校验。
 
 ## 亮点
@@ -16,7 +18,7 @@
 
 | 主题 | 风格 | 预览 |
 | --- | --- | --- |
-| Aurora Dark - Rainbow | 极光紫底 + 多彩语法高亮 | ![Rainbow](images/Aurora%20Dark-Rainbow.jpg) |
+| Aurora Dark - Rainbow | 极光紫底 + 分层渐变 + 多彩语法高亮 | ![Rainbow](images/aurora-rainbow-palette.png) |
 | Aurora Dark - Cyber | 赛博青蓝 | ![Cyber](images/Auror%20Dark-Cyber.jpg) |
 | Aurora Dark - Neon | 霓虹粉紫 | ![Neon](images/Auror%20Dark-Neon.jpg) |
 | Aurora Dark - Matrix | 矩阵绿 | ![Matrix](images/Auror%20Dark-Matrix.jpg) |
@@ -44,7 +46,7 @@
 ### 1. 侧边栏一键切换
 点击左侧 Activity Bar 的 **Aurora Themes** 图标，展开 `Dark Themes` 或 `Light Themes`，点击任意主题即可切换；当前主题带 `✓` 标记。
 
-- 顶部 `$(color-mode)` 按钮：开启「跟随系统明暗」（深色用 Rainbow，浅色用 Bright）
+- 顶部 `$(sync)` 按钮：开启/关闭「跟随系统明暗」（开启时深色用 Rainbow、浅色用 Bright；再点一次即恢复手动选主题）
 - 顶部 `$(refresh)` 按钮：刷新主题列表
 
 ### 2. 命令面板

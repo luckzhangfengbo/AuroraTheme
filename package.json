@@ -30,7 +30,7 @@
   ],
   "icon": "images/icon.png",
   "galleryBanner": {
-    "color": "#1B1B2F",
+    "color": "#1E1A3E",
     "theme": "dark"
   },
   "capabilities": {
@@ -132,8 +132,8 @@
       },
       {
         "command": "AuroraTheme.enableAutoSwitch",
-        "title": "Aurora Theme: Follow System Dark/Light Mode",
-        "icon": "$(color-mode)"
+        "title": "Aurora Theme: Toggle Follow System Dark/Light Mode",
+        "icon": "$(sync)"
       },
       {
         "command": "AuroraTheme.showThemesView",

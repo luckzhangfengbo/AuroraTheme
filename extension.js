@@ -1,22 +1,23 @@
 const vscode = require('vscode');
+const path = require('path');
 
 // 与 package.json 中 contributes.themes 的 label 保持一致
 const themeData = [
-  { label: 'Rainbow', theme: 'Aurora Dark - Rainbow', description: 'Aurora purple base with vibrant syntax accents', type: 'dark' },
-  { label: 'Cyber', theme: 'Aurora Dark - Cyber', description: 'Cyberpunk inspired theme with cyan accents', type: 'dark' },
-  { label: 'Neon', theme: 'Aurora Dark - Neon', description: 'Vibrant neon colors on a deep violet background', type: 'dark' },
-  { label: 'Matrix', theme: 'Aurora Dark - Matrix', description: 'Matrix-style green on a deep green-black base', type: 'dark' },
-  { label: 'Code Pro', theme: 'Aurora Dark - Code Pro', description: 'Professional coding theme with clear contrast', type: 'dark' },
-  { label: 'Midnight Coder', theme: 'Aurora Dark - Midnight Coder', description: 'Low-glare palette for late night coding', type: 'dark' },
-  { label: 'One Dark', theme: 'Aurora Dark - One Dark', description: 'Classic Atom-inspired dark theme', type: 'dark' },
-  { label: 'GitHub Dark', theme: 'Aurora Dark - GitHub', description: 'GitHub-style dark theme', type: 'dark' },
-  { label: 'Back', theme: 'Aurora Dark - Back', description: 'Warm amber and orange accents on a dark slate base', type: 'dark' },
-  { label: 'High Contrast', theme: 'Aurora Dark - High Contrast', description: 'Maximum contrast for low-vision and bright screens', type: 'dark' },
-  { label: 'Colorblind', theme: 'Aurora Dark - Colorblind', description: 'Okabe-Ito colorblind-friendly syntax palette', type: 'dark' },
-  { label: 'Bright', theme: 'Aurora Bright - Refresh', description: 'Crisp bright theme with blue accents', type: 'light' },
-  { label: 'White', theme: 'Aurora Light - White', description: 'Clean white theme with warm brown text', type: 'light' },
-  { label: 'Solarized Light', theme: 'Aurora Light - Solarized', description: 'Solarized inspired light theme', type: 'light' },
-  { label: 'Pastel Light', theme: 'Aurora Light - Pastel', description: 'Soft pastel colors on a light background', type: 'light' }
+  { label: 'Rainbow', theme: 'Aurora Dark - Rainbow', description: 'Aurora purple base with vibrant syntax accents', type: 'dark', swatch: 'aurora-rainbow.png' },
+  { label: 'Cyber', theme: 'Aurora Dark - Cyber', description: 'Cyberpunk neon cyan on deep navy', type: 'dark', swatch: 'aurora-cyber.png' },
+  { label: 'Neon', theme: 'Aurora Dark - Neon', description: 'Hot pink and electric green on violet-black', type: 'dark', swatch: 'aurora-neon.png' },
+  { label: 'Matrix', theme: 'Aurora Dark - Matrix', description: 'Phosphor green terminal look on near-black', type: 'dark', swatch: 'aurora-matrix.png' },
+  { label: 'Code Pro', theme: 'Aurora Dark - Code Pro', description: 'Neutral charcoal with classic VS Code blue', type: 'dark', swatch: 'aurora-code-pro.png' },
+  { label: 'Midnight Coder', theme: 'Aurora Dark - Midnight Coder', description: 'Deep midnight blue with electric accents', type: 'dark', swatch: 'aurora-midnight-coder.png' },
+  { label: 'One Dark', theme: 'Aurora Dark - One Dark', description: 'Classic Atom-inspired dark theme', type: 'dark', swatch: 'aurora-one-dark.png' },
+  { label: 'GitHub Dark', theme: 'Aurora Dark - GitHub', description: 'GitHub Primer style with green status bar', type: 'dark', swatch: 'aurora-github-dark.png' },
+  { label: 'Back', theme: 'Aurora Dark - Back', description: 'Warm amber and orange on espresso brown', type: 'dark', swatch: 'aurora-back.png' },
+  { label: 'High Contrast', theme: 'Aurora Dark - High Contrast', description: 'Pure black with maximum contrast', type: 'dark', swatch: 'aurora-high-contrast.png' },
+  { label: 'Colorblind', theme: 'Aurora Dark - Colorblind', description: 'Okabe-Ito colorblind-friendly palette', type: 'dark', swatch: 'aurora-colorblind.png' },
+  { label: 'Bright', theme: 'Aurora Bright - Refresh', description: 'Cool blue-white with royal blue accent', type: 'light', swatch: 'aurora-bright.png' },
+  { label: 'White', theme: 'Aurora Light - White', description: 'Warm paper cream with brick-brown accent', type: 'light', swatch: 'aurora-white.png' },
+  { label: 'Solarized Light', theme: 'Aurora Light - Solarized', description: 'Classic Solarized with teal status bar', type: 'light', swatch: 'aurora-solarized-light.png' },
+  { label: 'Pastel Light', theme: 'Aurora Light - Pastel', description: 'Soft sakura pink with pastel syntax', type: 'light', swatch: 'aurora-pastel-light.png' }
 ];
 
 const CATEGORY_LABELS = {
@@ -34,12 +35,12 @@ class ThemeCategory extends vscode.TreeItem {
 }
 
 class ThemeTreeItem extends vscode.TreeItem {
-  constructor(theme, isActive) {
+  constructor(theme, isActive, swatchPath) {
     super(theme.label, vscode.TreeItemCollapsibleState.None);
     this.theme = theme.theme;
-    this.description = theme.description;
+    this.description = isActive ? '✓ ' + theme.description : theme.description;
     this.tooltip = `${theme.theme}\n${theme.description}`;
-    this.iconPath = new vscode.ThemeIcon(isActive ? 'check' : 'circle-outline');
+    this.iconPath = vscode.Uri.file(swatchPath);
     this.contextValue = isActive ? 'activeTheme' : 'inactiveTheme';
     this.command = {
       command: 'AuroraTheme.switchToTheme',
@@ -50,7 +51,8 @@ class ThemeTreeItem extends vscode.TreeItem {
 }
 
 class ThemeTreeDataProvider {
-  constructor() {
+  constructor(extensionPath) {
+    this.extensionPath = extensionPath;
     this._onDidChangeTreeData = new vscode.EventEmitter();
     this.onDidChangeTreeData = this._onDidChangeTreeData.event;
     this.categories = {
@@ -75,7 +77,11 @@ class ThemeTreeDataProvider {
       const currentTheme = vscode.workspace.getConfiguration('workbench').get('colorTheme');
       return themeData
         .filter(theme => theme.type === element.themeType)
-        .map(theme => new ThemeTreeItem(theme, theme.theme === currentTheme));
+        .map(theme => new ThemeTreeItem(
+          theme,
+          theme.theme === currentTheme,
+          path.join(this.extensionPath, 'images', 'swatches', theme.swatch)
+        ));
     }
     return [];
   }
@@ -85,7 +91,7 @@ class ThemeTreeDataProvider {
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
-  const treeDataProvider = new ThemeTreeDataProvider();
+  const treeDataProvider = new ThemeTreeDataProvider(context.extensionPath);
   const treeView = vscode.window.createTreeView('AuroraTheme.themesView', {
     treeDataProvider,
     showCollapseAll: true
@@ -114,14 +120,23 @@ function activate(context) {
   const enableAutoSwitch = vscode.commands.registerCommand('AuroraTheme.enableAutoSwitch', async () => {
     try {
       const config = vscode.workspace.getConfiguration();
-      await config.update('window.autoDetectColorScheme', true, vscode.ConfigurationTarget.Global);
-      await config.update('workbench.preferredDarkColorTheme', 'Aurora Dark - Rainbow', vscode.ConfigurationTarget.Global);
-      await config.update('workbench.preferredLightColorTheme', 'Aurora Bright - Refresh', vscode.ConfigurationTarget.Global);
-      vscode.window.showInformationMessage(
-        'Aurora Theme: Now following system dark/light mode (Rainbow for dark, Bright for light).'
-      );
+      const enabled = config.get('window.autoDetectColorScheme');
+      if (enabled) {
+        await config.update('window.autoDetectColorScheme', false, vscode.ConfigurationTarget.Global);
+        vscode.window.showInformationMessage(
+          'Aurora Theme: Auto dark/light switch disabled. You can pick any theme freely now.'
+        );
+      } else {
+        await config.update('window.autoDetectColorScheme', true, vscode.ConfigurationTarget.Global);
+        await config.update('workbench.preferredDarkColorTheme', 'Aurora Dark - Rainbow', vscode.ConfigurationTarget.Global);
+        await config.update('workbench.preferredLightColorTheme', 'Aurora Bright - Refresh', vscode.ConfigurationTarget.Global);
+        vscode.window.showInformationMessage(
+          'Aurora Theme: Following system dark/light mode. Click the sync icon again to turn it off.'
+        );
+      }
+      treeDataProvider.refresh();
     } catch (error) {
-      vscode.window.showErrorMessage(`Aurora Theme: Failed to enable auto switch: ${error.message}`);
+      vscode.window.showErrorMessage(`Aurora Theme: Failed to toggle auto switch: ${error.message}`);
     }
   });
 
