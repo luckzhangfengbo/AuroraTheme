@@ -1,7 +1,12 @@
 const vscode = require('vscode');
 const path = require('path');
 
+/**
+ * @typedef {{ label: string, theme: string, description: string, type: 'dark' | 'light', swatch: string }} ThemeEntry
+ */
+
 // 与 package.json 中 contributes.themes 的 label 保持一致
+/** @type {ThemeEntry[]} */
 const themeData = [
   { label: 'Rainbow', theme: 'Aurora Dark - Rainbow', description: 'Aurora purple base with vibrant syntax accents', type: 'dark', swatch: 'aurora-rainbow.png' },
   { label: 'Cyber', theme: 'Aurora Dark - Cyber', description: 'Cyberpunk neon cyan on deep navy', type: 'dark', swatch: 'aurora-cyber.png' },
@@ -26,8 +31,10 @@ const CATEGORY_LABELS = {
 };
 
 class ThemeCategory extends vscode.TreeItem {
+  /** @param {'dark' | 'light'} type */
   constructor(type) {
     super(CATEGORY_LABELS[type], vscode.TreeItemCollapsibleState.Collapsed);
+    /** @type {'dark' | 'light'} */
     this.themeType = type;
     this.contextValue = 'themeCategory';
     this.iconPath = new vscode.ThemeIcon(type === 'dark' ? 'moon' : 'sun');
@@ -35,6 +42,11 @@ class ThemeCategory extends vscode.TreeItem {
 }
 
 class ThemeTreeItem extends vscode.TreeItem {
+  /**
+   * @param {ThemeEntry} theme
+   * @param {boolean} isActive
+   * @param {string} swatchPath
+   */
   constructor(theme, isActive, swatchPath) {
     super(theme.label, vscode.TreeItemCollapsibleState.None);
     this.theme = theme.theme;
@@ -51,8 +63,10 @@ class ThemeTreeItem extends vscode.TreeItem {
 }
 
 class ThemeTreeDataProvider {
+  /** @param {string} extensionPath */
   constructor(extensionPath) {
     this.extensionPath = extensionPath;
+    /** @type {vscode.EventEmitter<void>} */
     this._onDidChangeTreeData = new vscode.EventEmitter();
     this.onDidChangeTreeData = this._onDidChangeTreeData.event;
     this.categories = {
@@ -62,18 +76,20 @@ class ThemeTreeDataProvider {
   }
 
   refresh() {
-    this._onDidChangeTreeData.fire();
+    this._onDidChangeTreeData.fire(undefined);
   }
 
+  /** @param {vscode.TreeItem} element */
   getTreeItem(element) {
     return element;
   }
 
+  /** @param {ThemeCategory | ThemeTreeItem | undefined} element */
   getChildren(element) {
     if (!element) {
       return [this.categories.dark, this.categories.light];
     }
-    if (element.contextValue === 'themeCategory') {
+    if (element instanceof ThemeCategory) {
       const currentTheme = vscode.workspace.getConfiguration('workbench').get('colorTheme');
       return themeData
         .filter(theme => theme.type === element.themeType)
@@ -105,7 +121,8 @@ function activate(context) {
       treeDataProvider.refresh();
       vscode.window.showInformationMessage(`Aurora Theme: Switched to ${themeName}`);
     } catch (error) {
-      vscode.window.showErrorMessage(`Aurora Theme: Failed to switch theme: ${error.message}`);
+      const message = error instanceof Error ? error.message : String(error);
+      vscode.window.showErrorMessage(`Aurora Theme: Failed to switch theme: ${message}`);
     }
   });
 
@@ -136,7 +153,8 @@ function activate(context) {
       }
       treeDataProvider.refresh();
     } catch (error) {
-      vscode.window.showErrorMessage(`Aurora Theme: Failed to toggle auto switch: ${error.message}`);
+      const message = error instanceof Error ? error.message : String(error);
+      vscode.window.showErrorMessage(`Aurora Theme: Failed to toggle auto switch: ${message}`);
     }
   });
 

@@ -65,7 +65,7 @@ suite('Aurora Theme manifest and themes', () => {
     const requiredUI = [
       'editor.background', 'editor.foreground', 'editorCursor.foreground',
       'editor.lineHighlightBackground', 'editor.selectionBackground',
-      'editorIndentGuide.background', 'editorBracketMatch.background',
+      'editorIndentGuide.background1', 'editorBracketMatch.background',
       'editorWidget.background', 'editorSuggestWidget.background',
       'input.background', 'button.background', 'list.activeSelectionBackground',
       'quickInput.background', 'menu.background', 'notifications.background',

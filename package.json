@@ -4,6 +4,7 @@
   "description": "Aurora Theme 系列：15 款高对比、语义高亮、终端配色的深色与浅色 VS Code 主题，支持一键切换与跟随系统明暗。",
   "version": "0.0.7",
   "publisher": "zhangfengbotheme",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.70.2"
   },
