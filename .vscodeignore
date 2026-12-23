@@ -1,10 +1,15 @@
 .vscode/**
 .vscode-test/**
 test/**
+.git/**
 .gitignore
-.yarnrc
+.DS_Store
+*.vsix
+npminstall-debug.log
+.gen-themes.js
 vsc-extension-quickstart.md
 **/jsconfig.json
 **/*.map
 **/eslint.config.mjs
+**/.eslintrc.json
 **/.vscode-test.*

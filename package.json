@@ -1,8 +1,8 @@
 {
   "name": "AuroraTheme",
-  "displayName": "AuroraWaterTheme",
-  "description": "一款 Sci-Fi 风格的 VSCode 主题",
-  "version": "0.0.6",
+  "displayName": "Aurora Theme",
+  "description": "Aurora Theme 系列：15 款高对比、语义高亮、终端配色的深色与浅色 VS Code 主题，支持一键切换与跟随系统明暗。",
+  "version": "0.0.7",
   "publisher": "zhangfengbotheme",
   "engines": {
     "vscode": "^1.70.2"
@@ -11,16 +11,33 @@
     "type": "git",
     "url": "https://github.com/luckzhangfengbo/AuroraTheme"
   },
+  "bugs": {
+    "url": "https://github.com/luckzhangfengbo/AuroraTheme/issues"
+  },
+  "homepage": "https://github.com/luckzhangfengbo/AuroraTheme#readme",
   "categories": [
     "Themes"
   ],
   "keywords": [
     "theme",
     "dark theme",
+    "light theme",
     "aurora",
-    "sci-fi"
+    "sci-fi",
+    "high contrast",
+    "colorblind",
+    "semantic highlighting"
   ],
   "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1B1B2F",
+    "theme": "dark"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -28,69 +45,79 @@
   "contributes": {
     "themes": [
       {
-          "label": "Aurora Dark - Rainbow",
-          "uiTheme": "vs-dark",
-          "path": "./themes/aurora-rainbow.json"
-      },
-      {
-        "label": "Aurora Bright - Refresh",
-        "uiTheme": "vs",
-        "path": "./themes/aurora-bright.json"
+        "label": "Aurora Dark - Rainbow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/aurora-rainbow-color-theme.json"
       },
       {
         "label": "Aurora Dark - Cyber",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-cyber.json"
+        "path": "./themes/aurora-cyber-color-theme.json"
       },
       {
         "label": "Aurora Dark - Neon",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-neon.json"
+        "path": "./themes/aurora-neon-color-theme.json"
       },
       {
         "label": "Aurora Dark - Matrix",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-matrix.json"
+        "path": "./themes/aurora-matrix-color-theme.json"
       },
       {
         "label": "Aurora Dark - Code Pro",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-code-pro.json"
+        "path": "./themes/aurora-code-pro-color-theme.json"
       },
       {
         "label": "Aurora Dark - Midnight Coder",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-midnight-coder.json"
+        "path": "./themes/aurora-midnight-coder-color-theme.json"
       },
       {
         "label": "Aurora Dark - One Dark",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-one-dark.json"
+        "path": "./themes/aurora-one-dark-color-theme.json"
       },
       {
         "label": "Aurora Dark - GitHub",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-github-dark.json"
+        "path": "./themes/aurora-github-dark-color-theme.json"
       },
       {
         "label": "Aurora Dark - Back",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-back.json"
+        "path": "./themes/aurora-back-color-theme.json"
       },
       {
-        "label": "Aurora Dark - White",
+        "label": "Aurora Dark - High Contrast",
         "uiTheme": "vs-dark",
-        "path": "./themes/aurora-white.json"
+        "path": "./themes/aurora-high-contrast-color-theme.json"
+      },
+      {
+        "label": "Aurora Dark - Colorblind",
+        "uiTheme": "vs-dark",
+        "path": "./themes/aurora-colorblind-color-theme.json"
+      },
+      {
+        "label": "Aurora Bright - Refresh",
+        "uiTheme": "vs",
+        "path": "./themes/aurora-bright-color-theme.json"
+      },
+      {
+        "label": "Aurora Light - White",
+        "uiTheme": "vs",
+        "path": "./themes/aurora-white-color-theme.json"
       },
       {
         "label": "Aurora Light - Solarized",
         "uiTheme": "vs",
-        "path": "./themes/aurora-solarized-light.json"
+        "path": "./themes/aurora-solarized-light-color-theme.json"
       },
       {
         "label": "Aurora Light - Pastel",
         "uiTheme": "vs",
-        "path": "./themes/aurora-pastel-light.json"
+        "path": "./themes/aurora-pastel-light-color-theme.json"
       }
     ],
     "commands": [
@@ -99,8 +126,18 @@
         "title": "Aurora Theme: Select Theme Variant"
       },
       {
+        "command": "AuroraTheme.refreshThemes",
+        "title": "Aurora Theme: Refresh Theme List",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "AuroraTheme.enableAutoSwitch",
+        "title": "Aurora Theme: Follow System Dark/Light Mode",
+        "icon": "$(color-mode)"
+      },
+      {
         "command": "AuroraTheme.showThemesView",
-        "title": "Show Aurora Themes",
+        "title": "Aurora Theme: Show Themes View",
         "icon": {
           "light": "./images/theme.svg",
           "dark": "./images/theme.svg"
@@ -110,9 +147,14 @@
     "menus": {
       "view/title": [
         {
+          "command": "AuroraTheme.enableAutoSwitch",
+          "when": "view == AuroraTheme.themesView",
+          "group": "navigation@1"
+        },
+        {
           "command": "AuroraTheme.refreshThemes",
           "when": "view == AuroraTheme.themesView",
-          "group": "navigation"
+          "group": "navigation@2"
         }
       ]
     },

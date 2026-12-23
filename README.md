@@ -1,157 +1,110 @@
 # Aurora Theme
 
-Aurora Theme 是一款优雅的 VS Code 主题集合插件，提供多种精心设计的深色和浅色主题，满足不同开发场景的视觉需求。
+一套为长时间编码设计的 VS Code 主题集合：**15 款主题（11 深 / 4 浅）**，统一的分层配色、完整的语义高亮、与编辑器配套的终端 16 色，并针对对比度做了校验。
 
-## 主题预览
+## 亮点
+
+- **整套界面一套色**：活动栏、侧栏、标签页、弹窗、补全菜单、通知、滚动条、Git 装饰全部配色，不再出现刺眼的默认蓝。
+- **代码分得细**：32 条 TextMate 语法规则 + 22 个语义 token 配色，关键字、函数、类型、参数、属性、字符串、数字、Markdown、HTML/CSS、diff 都有区分。
+- **终端同步**：内置 `terminal.ansi*` 16 色，集成终端与编辑器风格一致。
+- **可读性优先**：正文对比度 ≥ 4.5:1，注释 ≥ 3:1（WCAG AA 标准），并提供高对比度与色盲友好版本。
+- **跟随系统明暗**：一条命令开启 `window.autoDetectColorScheme`，白天浅色、夜晚深色。
+
+## 主题一览
 
 ### 深色主题
-- **Auror Dark-Code Pro**
-![Auror Dark-Code Pro](images/Auror%20Dark-Code%20Pro.jpg)
 
-- **Auror Dark-Cyber**
-![Auror Dark-Cyber](images/Auror%20Dark-Cyber.jpg)
-
-- **Auror Dark-Github**
-![Auror Dark-Github](images/Auror%20Dark-Github.jpg)
-
-- **Auror Dark-Matrix**
-![Auror Dark-Matrix](images/Auror%20Dark-Matrix.jpg)
-
-- **Auror Dark-Midnight Coder**
-![Auror Dark-Midnight Coder](images/Auror%20Dark-Midnight%20Coder.jpg)
-
-- **Auror Dark-Neon**
-![Auror Dark-Neon](images/Auror%20Dark-Neon.jpg)
-
-- **Auror Dark-One Dark**
-![Auror Dark-One Dark](images/Auror%20Dark-One%20Dark.jpg)
-
-- **Auror Dark-Back**
-![Auror Dark-Back](images/Auror%20Dark-Back.jpg)
-
-- **Auror Dark-White**
-![Auror Dark-White](images/Auror%20Dark-White.jpg)
-
-- **Aurora Dark - Rainbow**（深色多拼色主题）
-![Aurora Dark-Rainbow](images/Aurora%20Dark-Rainbow.jpg)
+| 主题 | 风格 | 预览 |
+| --- | --- | --- |
+| Aurora Dark - Rainbow | 极光紫底 + 多彩语法高亮 | ![Rainbow](images/Aurora%20Dark-Rainbow.jpg) |
+| Aurora Dark - Cyber | 赛博青蓝 | ![Cyber](images/Auror%20Dark-Cyber.jpg) |
+| Aurora Dark - Neon | 霓虹粉紫 | ![Neon](images/Auror%20Dark-Neon.jpg) |
+| Aurora Dark - Matrix | 矩阵绿 | ![Matrix](images/Auror%20Dark-Matrix.jpg) |
+| Aurora Dark - Code Pro | 经典中性灰蓝 | ![Code Pro](images/Auror%20Dark-Code%20Pro.jpg) |
+| Aurora Dark - Midnight Coder | 深夜低眩光 | ![Midnight Coder](images/Auror%20Dark-Midnight%20Coder.jpg) |
+| Aurora Dark - One Dark | Atom One Dark 风格 | ![One Dark](images/Auror%20Dark-One%20Dark.jpg) |
+| Aurora Dark - GitHub | GitHub 官方风格 | ![GitHub](images/Auror%20Dark-Github.jpg) |
+| Aurora Dark - Back | 暖橙琥珀点缀 | ![Back](images/Auror%20Dark-Back.jpg) |
+| Aurora Dark - High Contrast | 纯黑底高对比（无障碍） | — |
+| Aurora Dark - Colorblind | Okabe-Ito 色盲友好配色 | — |
 
 ### 浅色主题
-- **Aurora Bright - Refresh**（浅色多拼色主题）
-![Aurora Bright-Refresh](images/Aurora%20Bright-Refresh.jpg)
 
-## 功能
-- 支持11款精心设计的主题（10款深色主题和1款浅色主题）
-- 提供左侧 Activity Bar 图标，一键访问所有主题
-- 直观的主题选择视图，分类展示深色和浅色主题
-- 当前选中主题显示勾选标记，便于识别
-- 支持通过命令面板快速切换主题
+| 主题 | 风格 | 预览 |
+| --- | --- | --- |
+| Aurora Bright - Refresh | 清爽蓝白 | ![Bright](images/Aurora%20Bright-Refresh.jpg) |
+| Aurora Light - White | 暖白纸感 + 棕色正文 | — |
+| Aurora Light - Solarized | 经典 Solarized | ![Solarized](images/Aurora%20Light%20-%20Solarized.jpg) |
+| Aurora Light - Pastel | 柔和粉彩 | ![Pastel](images/Aurora%20Light%20-%20Pastel.jpg) |
 
-## 使用方法
+> 部分主题的截图为旧版预览，实际配色以安装后的效果为准。
 
-### 方法一：使用左侧 Activity Bar 图标（推荐）
-1. 在 VS Code 左侧 Activity Bar 找到并点击 Aurora Theme 图标
-2. 在打开的主题视图中，查看深色和浅色主题分类
-3. 直接点击任意主题即可切换
+## 使用
 
-### 方法二：通过命令面板
-- **Windows**: `Ctrl+Shift+P`，搜索 "Aurora Theme"，选择主题后按回车
-- **macOS**: `Cmd+Shift+P`，搜索 "Aurora Theme"，选择主题后按回车
+### 1. 侧边栏一键切换
+点击左侧 Activity Bar 的 **Aurora Themes** 图标，展开 `Dark Themes` 或 `Light Themes`，点击任意主题即可切换；当前主题带 `✓` 标记。
 
-## 安装
+- 顶部 `$(color-mode)` 按钮：开启「跟随系统明暗」（深色用 Rainbow，浅色用 Bright）
+- 顶部 `$(refresh)` 按钮：刷新主题列表
 
-### 通过 VS Code 扩展市场
-1. 在 VS Code 中打开扩展面板（左侧最下方图标或 `Ctrl+Shift+X`）
-2. 搜索 "AuroraWaterTheme"
-3. 点击安装按钮
+### 2. 命令面板
+- `Ctrl+Shift+P`（macOS `Cmd+Shift+P`）→ 输入 `Aurora Theme` → 选择 **Select Theme Variant**
+- 原生快捷切换：`Ctrl+K Ctrl+T`（macOS `Cmd+K Cmd+T`），支持方向键实时预览全部 15 款
 
-### 微软市场链接
-https://marketplace.visualstudio.com/search?term=AuroraWaterTheme&target=VSCode&category=All%20categories&sortBy=Relevance
-
-
-
-## 主题配置说明
-
-以下是主题配置文件的核心结构示例，展示了如何定义主题的UI元素颜色和代码语法高亮：
+### 3. 跟随系统自动切换
+点击侧边栏的「跟随系统明暗」按钮，或在 `settings.json` 中配置：
 
 ```json
 {
-    "name": "Aurora Dark - Rainbow",  // 主题的名称
-    "type": "dark",  // 主题类型，"dark" 表示暗色主题
-    "colors": {  // 定义了 UI 元素的颜色
-        "editor.background": "#1E1E1E",  // 编辑器背景色
-        "editor.foreground": "#D4D4D4",  // 编辑器文字颜色
-        "activityBar.background": "#2B213A",  // 活动栏背景色（左侧栏）
-        "activityBar.foreground": "#E9D8FD",  // 活动栏前景色（图标等）
-        "activityBar.inactiveForeground": "#6B7280",  // 活动栏非活动时图标颜色
-        "activityBarBadge.background": "#9F7AEA",  // 活动栏徽标背景色
-        "activityBarBadge.foreground": "#F8F8F2",  // 活动栏徽标前景色
-        "activityBar.border": "#1E1E1E",  // 活动栏的边框颜色
-        "sideBar.background": "#1A365D",  // 侧边栏背景色
-        "sideBar.foreground": "#E2E8F0",  // 侧边栏文字颜色
-        "sideBarTitle.foreground": "#63B3ED",  // 侧边栏标题文字颜色
-        "sideBarSectionHeader.background": "#2A4365",  // 侧边栏部分标题背景色
-        "sideBarSectionHeader.foreground": "#90CDF4",  // 侧边栏部分标题文字颜色
-        "statusBar.background": "#065F46",  // 状态栏背景色
-        "statusBar.foreground": "#D1FAE5",  // 状态栏文字颜色
-        "statusBar.debuggingBackground": "#FF5555",  // 调试时状态栏的背景色
-        "statusBar.noFolderBackground": "#047857",  // 没有打开文件夹时状态栏的背景色
-        "titleBar.activeBackground": "#2D2D2D",  // 活动窗口的标题栏背景色
-        "titleBar.activeForeground": "#F8F8F2",  // 活动窗口的标题栏文字颜色
-        "titleBar.inactiveBackground": "#1E1E1E",  // 非活动窗口的标题栏背景色
-        "titleBar.inactiveForeground": "#6272A4",  // 非活动窗口的标题栏文字颜色
-        "tab.activeBackground": "#2D2D2D",  // 活动标签页的背景色
-        "tab.activeForeground": "#50FA7B",  // 活动标签页的文字颜色
-        "tab.inactiveBackground": "#1E1E1E",  // 非活动标签页的背景色
-        "tab.inactiveForeground": "#6272A4",  // 非活动标签页的文字颜色
-        "editorGroupHeader.tabsBackground": "#1E1E1E",  // 编辑器组头部的标签背景色
-        "button.background": "#50FA7B",  // 按钮的背景色
-        "button.foreground": "#1E1E1E",  // 按钮文字颜色
-        "button.hoverBackground": "#8BE9FD",  // 按钮悬停时的背景色
-        "list.activeSelectionBackground": "#44475A",  // 活动列表选中项的背景色
-        "list.activeSelectionForeground": "#F8F8F2",  // 活动列表选中项的文字颜色
-        "list.hoverBackground": "#44475A50",  // 列表项悬停时的背景色
-        "list.hoverForeground": "#8BE9FD",  // 列表项悬停时的文字颜色
-        "panel.background": "#252526",  // 面板背景色
-        "panelTitle.activeBorder": "#FF79C6",  // 面板标题激活时的下边框颜色
-        "panelTitle.activeForeground": "#F8F8F2",  // 面板标题激活时的文字颜色
-        "panelTitle.inactiveForeground": "#6272A4"  // 面板标题非激活时的文字颜色
-    },
-    "tokenColors": [  // 代码标记的颜色配置
-        {
-            "name": "Comments",  // 配置注释的颜色
-            "scope": ["comment", "punctuation.definition.comment"],  // 匹配注释的语法范围
-            "settings": {
-                "foreground": "#6272A4"  // 注释的文字颜色
-            }
-        },
-        {
-            "name": "Strings",  // 配置字符串的颜色
-            "scope": ["string", "string.quoted"],  // 匹配字符串的语法范围
-            "settings": {
-                "foreground": "#F1FA8C"  // 字符串的文字颜色
-            }
-        },
-        {
-            "name": "Keywords",  // 配置关键字的颜色
-            "scope": ["keyword", "storage.type", "storage.modifier"],  // 匹配关键字的语法范围
-            "settings": {
-                "foreground": "#FF79C6"  // 关键字的文字颜色
-            }
-        },
-        {
-            "name": "Functions",  // 配置函数名的颜色
-            "scope": ["entity.name.function", "support.function"],  // 匹配函数名的语法范围
-            "settings": {
-                "foreground": "#50FA7B"  // 函数名的文字颜色
-            }
-        },
-        {
-            "name": "Variables",  // 配置变量的颜色
-            "scope": ["variable", "support.variable"],  // 匹配变量的语法范围
-            "settings": {
-                "foreground": "#8BE9FD"  // 变量的文字颜色
-            }
-        }
-    ]
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredDarkColorTheme": "Aurora Dark - Rainbow",
+  "workbench.preferredLightColorTheme": "Aurora Bright - Refresh"
 }
 ```
+
+## 推荐搭配设置
+
+```json
+{
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "window.titleBarStyle": "custom"
+}
+```
+
+如果想要更柔和的终端对比，可加：
+
+```json
+"terminal.integrated.minimumContrastRatio": 1
+```
+
+## 自定义
+
+想微调某款主题的颜色，不用改主题文件，直接在用户 `settings.json` 里按主题名覆盖即可：
+
+```json
+{
+  "workbench.colorCustomizations": {
+    "[Aurora Dark - Rainbow]": {
+      "statusBar.background": "#4C3AC7"
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "[Aurora Dark - Rainbow]": {
+      "textMateRules": [
+        { "scope": "comment", "settings": { "foreground": "#9A9AB8" } }
+      ]
+    }
+  }
+}
+```
+
+用命令面板的 **Developer: Inspect Editor Tokens and Scopes** 可以查看光标处具体的 scope 和语义 token 名称。
+
+## 安装
+
+VS Code 扩展面板搜索 **Aurora Theme** 安装，或从 [GitHub Releases](https://github.com/luckzhangfengbo/AuroraTheme/releases) 下载 VSIX 后执行「Extensions: Install from VSIX...」。
+
+## 更新记录
+
+见 [CHANGELOG.md](CHANGELOG.md)。
